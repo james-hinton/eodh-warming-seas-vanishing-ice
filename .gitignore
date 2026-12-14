@@ -1,0 +1,10 @@
+# Secrets: the EODH API token is read from here, never commit it
+.env
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local outputs
+outputs/
