@@ -38,7 +38,7 @@ from PIL import Image
 from rasterio.enums import Resampling
 from rasterio.io import MemoryFile
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 EODH_URL = "https://eodatahub.org.uk"
 CATALOG_PATH = "public/catalogs/ceda-stac-catalogue"
 COLLECTION = "eocis-sst-cdrv3"
@@ -97,6 +97,21 @@ def source_metadata():
 # ---------------------------------------------------------------------------
 # 2. Read and average
 # ---------------------------------------------------------------------------
+NETWORK_ERRORS = (OSError, RuntimeError, TimeoutError, aiohttp.ClientError)
+
+
+def is_network_error(err):
+    """True if a network / server error is anywhere in the exception chain.
+
+    xarray re-raises decoding errors, which can hide the original network error.
+    """
+    while err is not None:
+        if isinstance(err, NETWORK_ERRORS):
+            return True
+        err = err.__cause__ or err.__context__
+    return False
+
+
 def read_day(reference_url, variable, bbox, retries=6):
     """Read one day for the area of interest, using the item's kerchunk reference.
 
@@ -110,7 +125,9 @@ def read_day(reference_url, variable, bbox, retries=6):
             ds = xr.open_dataset(fs.get_mapper(""), engine="zarr", consolidated=False)
             day = ds[variable].isel(time=0).sel(lat=slice(south, north), lon=slice(west, east))
             return day.load().astype("float32")
-        except (OSError, RuntimeError, TimeoutError, aiohttp.ClientError) as err:  # network / server errors only
+        except Exception as err:
+            if not is_network_error(err):
+                raise
             wait = min(2 ** (attempt + 1), 30)
             print(f"  retry {attempt + 1}/{retries} in {wait}s: {type(err).__name__}: {err}"[:200], flush=True)
             time.sleep(wait)

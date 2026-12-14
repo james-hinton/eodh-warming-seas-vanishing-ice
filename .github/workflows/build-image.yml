@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  IMAGE_VERSION: "1.0.0"  # keep in step with VERSION in workflow/climate_stack.py and the CWL dockerPull tag
+  IMAGE_VERSION: "1.0.1"  # keep in step with VERSION in workflow/climate_stack.py and the CWL dockerPull tag
 
 permissions:
   contents: read

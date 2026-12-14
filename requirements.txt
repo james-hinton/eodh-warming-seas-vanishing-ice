@@ -1,0 +1,10 @@
+# Extra packages for the notebook.
+# pyeodh, xarray, rasterio, numpy, pandas and matplotlib come pre-installed on EODH Jupyter.
+rioxarray==0.19.0
+zarr==2.18.3
+numcodecs==0.13.1
+fsspec==2026.9.0
+aiohttp==3.14.5
+folium==0.20.0
+pillow==12.3.0
+python-dotenv==1.2.4
