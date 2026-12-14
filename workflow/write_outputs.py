@@ -1,3 +1,6 @@
+# I had some help from AI 
+# I'm a software engineer, not a climate scientist!
+
 import calendar
 import datetime as dt
 import json
