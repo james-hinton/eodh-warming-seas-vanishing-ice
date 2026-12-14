@@ -1,7 +1,7 @@
 cwlVersion: v1.2
 $namespaces:
   s: https://schema.org/
-s:softwareVersion: 1.0.1
+s:softwareVersion: 1.0.2
 s:name: eocis-climate-stack
 s:author:
   - class: s:Person
@@ -80,8 +80,8 @@ $graph:
         networkAccess: true
     hints:
       DockerRequirement:
-        dockerPull: ghcr.io/james-hinton/eodh-warming-seas-vanishing-ice:1.0.1
-    baseCommand: ["python", "/app/climate_stack.py"]
+        dockerPull: ghcr.io/james-hinton/eodh-warming-seas-vanishing-ice:1.0.2
+    baseCommand: ["python", "/app/workflow/climate_stack.py"]
     inputs:
       variable:
         type: string

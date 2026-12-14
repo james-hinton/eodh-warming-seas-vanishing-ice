@@ -14,6 +14,6 @@ RUN apt-get update \
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY climate_stack.py .
+COPY climate_stack.py read_data.py write_outputs.py /app/workflow/
 
-CMD ["python", "/app/climate_stack.py", "--help"]
+CMD ["python", "/app/workflow/climate_stack.py", "--help"]
